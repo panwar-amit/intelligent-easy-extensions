@@ -1,5 +1,6 @@
 package com.github.panwaramit.easy.shoppingassistant
 
+import com.sap.cx.boosters.easy.core.configuration.service.EasyConfigurationService
 import de.hybris.platform.apiregistryservices.model.ConsumedDestinationModel
 import de.hybris.platform.apiregistryservices.services.DestinationService
 import groovy.json.JsonOutput
@@ -22,6 +23,8 @@ import java.util.concurrent.ConcurrentHashMap
 class AssistantServer {
 
     static final String TARGET = 'agentic-commerce'
+    /** The framework joins the answers of all extensions, so the word must be ours alone. */
+    static final String NAME = 'assistantName'
     static final String DESTINATION = 'agentic-shopping-assistant-'
 
     private static final Logger LOG = LoggerFactory.getLogger(AssistantServer)
@@ -38,6 +41,9 @@ class AssistantServer {
     @Resource(name = 'agenticShoppingAssistantConnection')
     AssistantConnection connection
 
+    @Resource
+    EasyConfigurationService easyConfigurationService
+
     private final Map<String, Known> names = new ConcurrentHashMap<>()
 
     /** The assistant's name, or null if this site has none or the server does not answer. Every page asks, so the answer is kept for a moment. */
@@ -50,10 +56,11 @@ class AssistantServer {
         Known known = names.get(key)
         if (known == null || known.until < System.currentTimeMillis()) {
             String name = ask(site, destination)
+            name = name ? ownName() ?: name : null
             known = new Known(name, System.currentTimeMillis() + (name ? KEEP_NAME : KEEP_NOTHING))
             names.put(key, known)
         }
-        return known.name ? connection.ownName(site) ?: known.name : null
+        return known.name
     }
 
     /** Sends a message. The answer is a stream that must be closed. Null if this site has no assistant. */
@@ -62,7 +69,7 @@ class AssistantServer {
         if (destination == null) {
             return null
         }
-        String name = connection.ownName(site)
+        String name = ownName()
         Map<String, Object> body = name ? message + ([name: name] as Map<String, Object>) : message
         HttpRequest request = request(destination, PATH + '/messages', destination.maxResponseTimeout ?: WAIT)
                 .header('Content-Type', 'application/json')
@@ -72,6 +79,12 @@ class AssistantServer {
         HttpResponse<InputStream> answer = connection.client.send(request, HttpResponse.BodyHandlers.ofInputStream())
         warnIfRefused(site, answer.statusCode())
         return answer
+    }
+
+    /** The name from the installer's form, or null. In a form that the server accepts, which refuses names that are too long or too short. */
+    private String ownName() {
+        String name = (easyConfigurationService.configuration?.get(NAME) ?: '').toString().replaceAll(/[\s\p{Cntrl}]+/, ' ').trim()
+        return name.length() < 2 ? null : name.take(60).trim()
     }
 
     private String ask(String site, ConsumedDestinationModel destination) {

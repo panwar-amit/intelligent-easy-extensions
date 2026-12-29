@@ -12,7 +12,7 @@ storefront  ->  SAP Commerce (OCC, this extension)  ->  agentic commerce server 
 
 ## Install
 
-**1. Set the properties.** They are listed as comments in [easy.properties](src/main/resources/easy.properties).
+**1. Set the properties.** All of them are listed as comments in [easy.properties](src/main/resources/easy.properties).
 
 1. Choose how SAP Commerce proves who it is: [a key or a certificate](#prove-who-sap-commerce-is).
 2. Copy the lines you need from `easy.properties` and remove the `#`.
@@ -24,7 +24,7 @@ storefront  ->  SAP Commerce (OCC, this extension)  ->  agentic commerce server 
 agenticshoppingassistant.key=<secret, never commit>
 ```
 
-> **Never commit a key, a password or a key store.** Do not set them in `easy.properties` either: the repository is public, and a value there would replace the one in your `local.properties`.
+> **Never commit a key, a password or a key store.** Do not set values in `easy.properties` either: the repository is public, and a value there would replace the one in your `local.properties`.
 
 **2. Add the repository** as the [main README](../README.md) says, and install the extension in Backoffice. The installer asks for:
 
@@ -32,12 +32,13 @@ agenticshoppingassistant.key=<secret, never commit>
 |---|---|
 | `site` | The base site that gets the assistant, for example `electronics-spa` |
 | `url` | The address of this shop on the agentic commerce server, without a path. It must be exactly the shop's `publicUrl` there, because signed logins are made for this address only |
+| `assistantName` | What the assistant is called, up to 60 characters. Optional |
 
 Or in the scripting console:
 
 ```groovy
 easyInstaller.updateRepository('intelligent-easy-extensions')
-easyInstaller.install('intelligent-easy-extensions', 'agenticshoppingassistant', [site: 'electronics-spa', url: 'https://assistant.shop.example'])
+easyInstaller.install('intelligent-easy-extensions', 'agenticshoppingassistant', [site: 'electronics-spa', url: 'https://assistant.shop.example', assistantName: 'Easy'])
 ```
 
 **3. Try it:**
@@ -86,20 +87,9 @@ To renew a certificate, let the server know the old and the new one for some day
 
 ## Name the assistant
 
-The storefront shows the name in the chat, and the assistant introduces itself with it.
+Give the name in the installer, in the field `assistantName`. The storefront shows it, and the assistant introduces itself with it, on all sites. SAP Commerce keeps it with the configuration of the extension.
 
-The name is **Easy**. To change it, edit this line in [easy.properties](src/main/resources/easy.properties), push it, update the repository in SAP Commerce and reinstall the extension:
-
-```properties
-agenticshoppingassistant.name=Easy
-```
-
-| Property | Meaning |
-|---|---|
-| `agenticshoppingassistant.name` | The name on all sites, 2 to 60 characters. The value in `easy.properties` replaces one in `local.properties` |
-| `agenticshoppingassistant.name.SITE` | The name on one site, for example `agenticshoppingassistant.name.electronics-spa`. It wins, and you can also set it in `local.properties` or Cloud Portal |
-
-If neither is set, the name comes from the agentic commerce server (`chat.name` in the shop's entry there).
+To change it, uninstall the extension and install it again with the new name. Open pages show it after a reload. If the field is empty, the name comes from the agentic commerce server (`chat.name` in the shop's entry there).
 
 ## Where the connection is kept
 

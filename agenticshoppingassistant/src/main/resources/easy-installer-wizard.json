@@ -1,7 +1,7 @@
 {
     "configurationSchema": {
         "type": "object",
-        "title": "Connection to the agentic commerce server",
+        "title": "Shopping assistant",
         "required": [
             "site",
             "url"
@@ -15,6 +15,12 @@
             "url": {
                 "type": "string",
                 "description": "The address of this shop on the agentic commerce server, without a path. For example https://assistant.shop.example"
+            },
+            "assistantName": {
+                "type": "string",
+                "maxLength": 60,
+                "default": "Easy",
+                "description": "What the assistant is called. The storefront shows it, and the assistant introduces itself with it. If this is empty, the name comes from the agentic commerce server."
             }
         }
     }

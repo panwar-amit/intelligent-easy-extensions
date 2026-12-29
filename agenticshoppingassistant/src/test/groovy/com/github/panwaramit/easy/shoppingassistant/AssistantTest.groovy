@@ -2,6 +2,7 @@ package com.github.panwaramit.easy.shoppingassistant
 
 import groovy.text.SimpleTemplateEngine
 import groovy.json.JsonOutput
+import com.sap.cx.boosters.easy.core.configuration.service.EasyConfigurationService
 import com.sun.net.httpserver.HttpExchange
 import com.sun.net.httpserver.HttpServer
 import de.hybris.platform.apiregistryservices.model.ConsumedDestinationModel
@@ -38,6 +39,7 @@ class AssistantTest {
     public TemporaryFolder folder = new TemporaryFolder()
 
     private final Map<String, String> settings = [:]
+    private final Map<String, Object> form = [:]
     private final List<Map> asked = []
     private Closure answer = { HttpExchange x -> reply(x, 200, x.requestURI.path.endsWith('messages') ? EVENTS : '{"name":"Helper"}') }
     private HttpServer http
@@ -68,6 +70,7 @@ class AssistantTest {
         def configuration = [getString: { String name, String other = null -> settings.getOrDefault(name, other) }].asType(kind)
         server = new AssistantServer(
                 destinationService: destinations,
+                easyConfigurationService: [getConfiguration: { -> form }] as EasyConfigurationService,
                 connection: new AssistantConnection(configurationService: [getConfiguration: { -> configuration }] as ConfigurationService))
     }
 
@@ -118,13 +121,12 @@ class AssistantTest {
         [result: result, written: written.toString(), sent: sent]
     }
 
-    /** Another value there would replace the one in local.properties, and a secret would be public. */
+    /** A value there would replace the one in local.properties, and a secret would be public. */
     @Test
-    void thePropertiesSetOnlyTheName() {
+    void theListOfPropertiesHoldsNoValues() {
         Properties found = new Properties()
         getClass().getResourceAsStream('/easy.properties').withCloseable { found.load(it) }
-        assert found.keySet() == ['agenticshoppingassistant.name'] as Set
-        assert found['agenticshoppingassistant.name'].length() in 2..60
+        assert found.isEmpty()
     }
 
     /** The framework reads the installer's form as a Groovy template. A mistake here breaks the list of all repositories. */
@@ -145,22 +147,20 @@ class AssistantTest {
     }
 
     @Test
-    void theShopCanNameTheAssistant() {
-        settings['agenticshoppingassistant.name'] = 'Mia'
-        assert about().body == [name: 'Mia']
+    void theNameComesFromTheInstaller() {
+        def named = { String name -> form.assistantName = name; url += '/'; about().body.name } // a new address, so nothing is kept
+        assert named('Easy') == 'Easy'
         say([message: 'Hi', name: 'From the browser'])
-        assert new JsonSlurper().parseText(asked.last().body).name == 'Mia'
-        settings['agenticshoppingassistant.name.shop'] = '  Mia \n from   Electronics '
-        assert about().body == [name: 'Mia from Electronics']
-        settings['agenticshoppingassistant.name.shop'] = 'x' * 80
-        assert about().body.name.length() == 60 // the server refuses longer ones
-        settings['agenticshoppingassistant.name.shop'] = 'x'
-        assert about().body == [name: 'Helper']
+        assert new JsonSlurper().parseText(asked.last().body).name == 'Easy'
+        assert named('  Easy \n from   Electronics ') == 'Easy from Electronics'
+        assert named('x' * 80).length() == 60 // the server refuses longer ones
+        assert named('x') == 'Helper'
+        assert named('') == 'Helper'
     }
 
     @Test
     void aNameAloneMakesNoAssistant() {
-        settings['agenticshoppingassistant.name'] = 'Mia'
+        form.assistantName = 'Easy'
         answer = { HttpExchange x -> reply(x, 401, '{}') }
         assert about().responseCode == 404
         assert about('other').responseCode == 404
