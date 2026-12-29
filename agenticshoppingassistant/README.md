@@ -121,4 +121,4 @@ Uninstall it in Backoffice, or with `easyInstaller.uninstall('intelligent-easy-e
 
 ## Work on it
 
-`HYBRIS_HOME=/path/to/hybris ./test.sh` runs the tests with the libraries of a local SAP Commerce. It needs Java 21.
+The repository is a Gradle project, see the [main README](../README.md#build-and-test). `./gradlew :agenticshoppingassistant:test` runs the tests of this extension.

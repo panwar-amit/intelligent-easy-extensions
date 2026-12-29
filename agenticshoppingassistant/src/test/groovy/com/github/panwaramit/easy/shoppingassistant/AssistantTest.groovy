@@ -1,5 +1,7 @@
 package com.github.panwaramit.easy.shoppingassistant
 
+import groovy.text.SimpleTemplateEngine
+import groovy.json.JsonOutput
 import com.sun.net.httpserver.HttpExchange
 import com.sun.net.httpserver.HttpServer
 import de.hybris.platform.apiregistryservices.model.ConsumedDestinationModel
@@ -114,6 +116,15 @@ class AssistantTest {
         def result = new AssistantMessagesController(server: server, baseSiteService: site('shop'), commonI18NService: i18n)
                 .execute([body: body, headers: [authorization: 'Bearer of-the-customer', cookie: 'a=b']])
         [result: result, written: written.toString(), sent: sent]
+    }
+
+    /** The framework reads the installer's form as a Groovy template. A mistake here breaks the list of all repositories. */
+    @Test
+    void theFormOfTheInstallerIsAGoodTemplate() {
+        String form = JsonOutput.toJson(new JsonSlurper().parse(getClass().getResource('/easy-installer-wizard.json')))
+        String shown = new SimpleTemplateEngine().createTemplate(form).make([:]).toString()
+        assert new JsonSlurper().parseText(shown).configurationSchema.required == ['site', 'url']
+        assert !form.contains('$') // it checks the answers without filling in its own lists, and refuses every one
     }
 
     @Test

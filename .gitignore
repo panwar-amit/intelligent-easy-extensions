@@ -6,3 +6,5 @@
 *.jks
 *.pem
 local.properties
+.gradle/
+build/

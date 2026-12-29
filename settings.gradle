@@ -1,0 +1,11 @@
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+        mavenCentral()
+    }
+}
+
+rootProject.name = 'intelligent-easy-extensions'
+
+// Every folder with an easy.json is an extension
+rootDir.eachDir { if (new File(it, 'easy.json').file) include it.name }

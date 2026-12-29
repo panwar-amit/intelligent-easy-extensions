@@ -19,6 +19,26 @@ Then update the repository and install the extension you want. Its README says h
 
 In a cluster, one node needs the node group `integration`. Without it the framework skips the ImpEx of an extension. For one node: `cluster.node.groups=integration`.
 
+## Build and test
+
+The repository is a Gradle project with the [easy-gradle-plugin](https://plugins.gradle.org/plugin/io.github.yannickrobin.easy-gradle-plugin). You need Java 21 and a local SAP Commerce that is built and has the Easy Extension Framework. It does not have to run: its libraries are used to compile and test.
+
+Say once where it is, in `~/.gradle/gradle.properties`, never in this repository:
+
+```properties
+sap.commerce.easy.platform.home=/path/to/hybris
+```
+
+```bash
+./gradlew build                            # compile and test all extensions
+./gradlew :agenticshoppingassistant:test   # the tests of one
+./gradlew tasks --group easy               # what else the plugin can do
+```
+
+- In an IDE, open the folder as a Gradle project.
+- A new extension is a folder with an `easy.json` and a `build.gradle`. Gradle finds it by itself.
+- The plugin's tasks that install or reload an extension need the `easyapi` extension from [SAP's samples](https://github.com/SAP-samples/easy-extension-samples) and its key.
+
 ## Licence
 
 [Apache 2.0](LICENSE)
