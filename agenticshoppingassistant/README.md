@@ -12,11 +12,19 @@ storefront  ->  SAP Commerce (OCC, this extension)  ->  agentic commerce server 
 
 ## Install
 
-**1. Put the secret into the properties.** Locally in `local.properties`, in SAP Commerce Cloud in Cloud Portal under the properties of the environment. Use the key or the certificate, see below.
+**1. Set the properties.** All of them are listed as comments in [easy.properties](src/main/resources/easy.properties).
+
+1. Choose how SAP Commerce proves who it is: [a key or a certificate](#prove-who-sap-commerce-is).
+2. Copy the lines you need from `easy.properties` and remove the `#`.
+3. Paste them and set the values:
+   - **On your computer:** in `hybris/config/local.properties`. Restart SAP Commerce.
+   - **In SAP Commerce Cloud:** in Cloud Portal, in the properties of the environment. Upload a key store there as a security file.
 
 ```properties
-agenticshoppingassistant.key=...
+agenticshoppingassistant.key=<secret, never commit>
 ```
+
+> **Never commit a key, a password or a key store.** Do not set values in `easy.properties` either: the repository is public, and a value there would replace the one in your `local.properties`.
 
 **2. Add the repository** as the [main README](../README.md) says, and install the extension in Backoffice. The installer asks for:
 

@@ -118,6 +118,14 @@ class AssistantTest {
         [result: result, written: written.toString(), sent: sent]
     }
 
+    /** A value there would replace the one in local.properties, and a secret would be public. */
+    @Test
+    void theListOfPropertiesHoldsNoValues() {
+        Properties found = new Properties()
+        getClass().getResourceAsStream('/easy.properties').withCloseable { found.load(it) }
+        assert found.isEmpty()
+    }
+
     /** The framework reads the installer's form as a Groovy template. A mistake here breaks the list of all repositories. */
     @Test
     void theFormOfTheInstallerIsAGoodTemplate() {

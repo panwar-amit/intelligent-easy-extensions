@@ -23,7 +23,7 @@ In a cluster, one node needs the node group `integration`. Without it the framew
 
 The repository is a Gradle project with the [easy-gradle-plugin](https://plugins.gradle.org/plugin/io.github.yannickrobin.easy-gradle-plugin). You need Java 21 and a local SAP Commerce that is built and has the Easy Extension Framework. It does not have to run: its libraries are used to compile and test.
 
-Say once where it is, in `~/.gradle/gradle.properties`, never in this repository:
+Say once where it is, in `~/.gradle/gradle.properties`. The other settings of the plugin are listed as comments in [gradle.properties](gradle.properties): copy the lines you need, and **never commit the key**.
 
 ```properties
 sap.commerce.easy.platform.home=/path/to/hybris
