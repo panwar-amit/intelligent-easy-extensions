@@ -44,6 +44,12 @@ class AssistantConnection {
         return current().client
     }
 
+    /** The name that the shop gives the assistant on this site, or null. Too long or too short names are not used as they are, because the server refuses them. */
+    String ownName(String site) {
+        String name = (setting('name.' + site) ?: setting('name') ?: '').replaceAll(/[\s\p{Cntrl}]+/, ' ').trim()
+        return name.length() < 2 ? null : name.take(60).trim()
+    }
+
     private synchronized Ready current() {
         Path own = file('certificate.path')
         Path server = file('server.certificate.path')

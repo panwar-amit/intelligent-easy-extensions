@@ -29,7 +29,7 @@ import java.security.Signature
 import static org.mockito.Mockito.mock
 import static org.mockito.Mockito.when
 
-/** The services with a pretended agentic commerce server. Run with test.sh. */
+/** The services with a pretended agentic commerce server. Run with Gradle. */
 class AssistantTest {
 
     private static final String EVENTS = 'event: text\ndata: {"text":"Grüße 📷"}\n\nevent: end\ndata: {}\n\n'
@@ -141,6 +141,28 @@ class AssistantTest {
         assert about().responseCode == 200
         assert asked*.path == ['/chat/v1']
         assert asked[0].headers.getFirst('Authorization') == 'Bearer secret-key'
+    }
+
+    @Test
+    void theShopCanNameTheAssistant() {
+        settings['agenticshoppingassistant.name'] = 'Mia'
+        assert about().body == [name: 'Mia']
+        say([message: 'Hi', name: 'From the browser'])
+        assert new JsonSlurper().parseText(asked.last().body).name == 'Mia'
+        settings['agenticshoppingassistant.name.shop'] = '  Mia \n from   Electronics '
+        assert about().body == [name: 'Mia from Electronics']
+        settings['agenticshoppingassistant.name.shop'] = 'x' * 80
+        assert about().body.name.length() == 60 // the server refuses longer ones
+        settings['agenticshoppingassistant.name.shop'] = 'x'
+        assert about().body == [name: 'Helper']
+    }
+
+    @Test
+    void aNameAloneMakesNoAssistant() {
+        settings['agenticshoppingassistant.name'] = 'Mia'
+        answer = { HttpExchange x -> reply(x, 401, '{}') }
+        assert about().responseCode == 404
+        assert about('other').responseCode == 404
     }
 
     @Test

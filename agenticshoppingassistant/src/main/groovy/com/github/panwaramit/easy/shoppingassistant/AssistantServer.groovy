@@ -53,7 +53,7 @@ class AssistantServer {
             known = new Known(name, System.currentTimeMillis() + (name ? KEEP_NAME : KEEP_NOTHING))
             names.put(key, known)
         }
-        return known.name
+        return known.name ? connection.ownName(site) ?: known.name : null
     }
 
     /** Sends a message. The answer is a stream that must be closed. Null if this site has no assistant. */
@@ -62,10 +62,12 @@ class AssistantServer {
         if (destination == null) {
             return null
         }
+        String name = connection.ownName(site)
+        Map<String, Object> body = name ? message + ([name: name] as Map<String, Object>) : message
         HttpRequest request = request(destination, PATH + '/messages', destination.maxResponseTimeout ?: WAIT)
                 .header('Content-Type', 'application/json')
                 .header('Accept', 'text/event-stream')
-                .POST(HttpRequest.BodyPublishers.ofString(JsonOutput.toJson(message)))
+                .POST(HttpRequest.BodyPublishers.ofString(JsonOutput.toJson(body)))
                 .build()
         HttpResponse<InputStream> answer = connection.client.send(request, HttpResponse.BodyHandlers.ofInputStream())
         warnIfRefused(site, answer.statusCode())

@@ -84,6 +84,17 @@ For each question SAP Commerce signs a short login with the private key, which i
 
 To renew a certificate, let the server know the old and the new one for some days. It takes a list. A certificate that is missing or out of date stops the assistant. The extension never falls back to the key.
 
+## Name the assistant
+
+The storefront shows the name in the chat, and the assistant introduces itself with it.
+
+| Property | Meaning |
+|---|---|
+| `agenticshoppingassistant.name` | The name on all sites, 2 to 60 characters |
+| `agenticshoppingassistant.name.SITE` | The name on one site, for example `agenticshoppingassistant.name.electronics-spa=Mia`. It wins over the name for all sites |
+
+Without them, the name comes from the agentic commerce server (`chat.name` in the shop's entry there). A changed property is used at once. Open pages show the new name after a reload.
+
 ## Where the connection is kept
 
 In the API registry (Backoffice, API Destinations):
