@@ -1,0 +1,6 @@
+REMOVE EasyRest; name[unique = true]
+               ; agenticShoppingAssistantAbout
+               ; agenticShoppingAssistantMessages
+
+REMOVE EasyRestGroup; name[unique = true]
+                    ; Agentic Shopping Assistant

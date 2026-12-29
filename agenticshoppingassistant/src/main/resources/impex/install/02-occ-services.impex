@@ -1,0 +1,7 @@
+INSERT_UPDATE EasyRestGroup; name[unique = true]
+                           ; Agentic Shopping Assistant
+
+# Open for guests, as the rest of the shop. The services see no customer, no cart and no order.
+INSERT_UPDATE EasyRest; name[unique = true]               ; easyRestGroup(name)        ; path[unique = true]                               ; method(code); format(code); contentType(code); authenticationMethod(code); type(code)    ; csrf  ; cacheControl(code); springBean                                 ; swaggerSummary                          ; swaggerDescription
+                      ; agenticShoppingAssistantAbout    ; Agentic Shopping Assistant ; {baseSiteId}/easy/shopping-assistant          ; GET         ; NONE        ; JSON             ; NONE                      ; EASY_REST_OCC ; false ; NO_STORE          ; agenticShoppingAssistantAboutController    ; The assistant of this site              ; Gives its name. 404 if the site has none
+                      ; agenticShoppingAssistantMessages ; Agentic Shopping Assistant ; {baseSiteId}/easy/shopping-assistant/messages ; POST        ; JSON        ; JSON             ; NONE                      ; EASY_REST_OCC ; false ; NO_STORE          ; agenticShoppingAssistantMessagesController ; Sends a message to the assistant        ; The answer is a stream of events (text/event-stream)

@@ -1,0 +1,25 @@
+{
+    "groupId": "com.github.panwaramit.easy",
+    "id": "agenticshoppingassistant",
+    "name": "Agentic Shopping Assistant",
+    "version": "1.0.0",
+    "easyVersion": "2612",
+    "description": "OCC services for the shopping assistant in the storefront. Connects SAP Commerce with the agentic commerce server, through the API registry.",
+    "documentation": "https://github.com/panwar-amit/intelligent-easy-extensions/blob/main/agenticshoppingassistant/README.md",
+    "authors": [
+        "Amit Panwar"
+    ],
+    "vendor": "Amit Panwar",
+    "tags": [
+        "agentic-commerce",
+        "assistant",
+        "occ"
+    ],
+    "requires": {
+        "commerce": [
+            "easyrest",
+            "easyrestocc",
+            "apiregistryservices"
+        ]
+    }
+}

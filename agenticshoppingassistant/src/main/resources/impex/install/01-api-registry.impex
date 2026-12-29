@@ -1,0 +1,10 @@
+# Where the agentic commerce server is. Secrets do not belong here, they are properties.
+INSERT_UPDATE Endpoint; id[unique = true]          ; version[unique = true]; name                                  ; specUrl
+                      ; agentic-shopping-assistant ; v1                    ; Agentic commerce server, chat service ; https://raw.githubusercontent.com/panwar-amit/intelligent-easy-extensions/main/agenticshoppingassistant/src/main/resources/openapi/chat-v1.json
+
+INSERT_UPDATE DestinationTarget; id[unique = true]
+                               ; agentic-commerce
+
+# One line for each base site that has an assistant: the ID ends with the ID of the site. Times are in milliseconds.
+INSERT_UPDATE ConsumedDestination; id[unique = true]                             ; url              ; endpoint(id, version)         ; destinationTarget(id); active; maxResponseTimeout
+                                 ; agentic-shopping-assistant-$easy-config.site ; $easy-config.url ; agentic-shopping-assistant:v1 ; agentic-commerce     ; true  ; 120000

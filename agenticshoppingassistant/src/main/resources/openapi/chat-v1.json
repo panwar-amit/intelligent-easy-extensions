@@ -1,0 +1,31 @@
+{
+  "openapi": "3.0.3",
+  "info": { "title": "Agentic commerce server, chat service", "version": "v1", "description": "Only for the shop's SAP Commerce, which proves itself with a key or a login signed with its certificate." },
+  "security": [ { "caller": [] } ],
+  "components": { "securitySchemes": { "caller": { "type": "http", "scheme": "bearer" } } },
+  "paths": {
+    "/chat/v1": {
+      "get": {
+        "summary": "The assistant's name",
+        "responses": { "200": { "description": "The name", "content": { "application/json": { "schema": { "type": "object", "properties": { "name": { "type": "string" } } } } } }, "401": { "description": "The caller is not known" }, "404": { "description": "The shop has no assistant" } }
+      }
+    },
+    "/chat/v1/messages": {
+      "post": {
+        "summary": "Sends a message, or the results of actions",
+        "requestBody": { "required": true, "content": { "application/json": { "schema": {
+          "type": "object",
+          "properties": {
+            "conversation": { "type": "string", "description": "The sealed conversation of the answer before" },
+            "message": { "type": "string" },
+            "results": { "type": "array", "items": { "type": "object", "required": [ "id", "ok" ], "properties": { "id": { "type": "string" }, "ok": { "type": "boolean" }, "data": {} } } },
+            "place": { "type": "object", "properties": { "sku": { "type": "string" }, "query": { "type": "string" }, "signedIn": { "type": "boolean" } } },
+            "language": { "type": "string" },
+            "currency": { "type": "string" }
+          }
+        } } } },
+        "responses": { "200": { "description": "Events: status, text, products, action, error, end", "content": { "text/event-stream": { "schema": { "type": "string" } } } }, "400": { "description": "Not valid" }, "401": { "description": "The caller is not known" } }
+      }
+    }
+  }
+}
