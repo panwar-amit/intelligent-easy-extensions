@@ -118,12 +118,13 @@ class AssistantTest {
         [result: result, written: written.toString(), sent: sent]
     }
 
-    /** A value there would replace the one in local.properties, and a secret would be public. */
+    /** Another value there would replace the one in local.properties, and a secret would be public. */
     @Test
-    void theListOfPropertiesHoldsNoValues() {
+    void thePropertiesSetOnlyTheName() {
         Properties found = new Properties()
         getClass().getResourceAsStream('/easy.properties').withCloseable { found.load(it) }
-        assert found.isEmpty()
+        assert found.keySet() == ['agenticshoppingassistant.name'] as Set
+        assert found['agenticshoppingassistant.name'].length() in 2..60
     }
 
     /** The framework reads the installer's form as a Groovy template. A mistake here breaks the list of all repositories. */

@@ -12,7 +12,7 @@ storefront  ->  SAP Commerce (OCC, this extension)  ->  agentic commerce server 
 
 ## Install
 
-**1. Set the properties.** All of them are listed as comments in [easy.properties](src/main/resources/easy.properties).
+**1. Set the properties.** They are listed as comments in [easy.properties](src/main/resources/easy.properties).
 
 1. Choose how SAP Commerce proves who it is: [a key or a certificate](#prove-who-sap-commerce-is).
 2. Copy the lines you need from `easy.properties` and remove the `#`.
@@ -24,7 +24,7 @@ storefront  ->  SAP Commerce (OCC, this extension)  ->  agentic commerce server 
 agenticshoppingassistant.key=<secret, never commit>
 ```
 
-> **Never commit a key, a password or a key store.** Do not set values in `easy.properties` either: the repository is public, and a value there would replace the one in your `local.properties`.
+> **Never commit a key, a password or a key store.** Do not set them in `easy.properties` either: the repository is public, and a value there would replace the one in your `local.properties`.
 
 **2. Add the repository** as the [main README](../README.md) says, and install the extension in Backoffice. The installer asks for:
 
@@ -88,12 +88,18 @@ To renew a certificate, let the server know the old and the new one for some day
 
 The storefront shows the name in the chat, and the assistant introduces itself with it.
 
+The name is **Easy**. To change it, edit this line in [easy.properties](src/main/resources/easy.properties), push it, update the repository in SAP Commerce and reinstall the extension:
+
+```properties
+agenticshoppingassistant.name=Easy
+```
+
 | Property | Meaning |
 |---|---|
-| `agenticshoppingassistant.name` | The name on all sites, 2 to 60 characters |
-| `agenticshoppingassistant.name.SITE` | The name on one site, for example `agenticshoppingassistant.name.electronics-spa=Mia`. It wins over the name for all sites |
+| `agenticshoppingassistant.name` | The name on all sites, 2 to 60 characters. The value in `easy.properties` replaces one in `local.properties` |
+| `agenticshoppingassistant.name.SITE` | The name on one site, for example `agenticshoppingassistant.name.electronics-spa`. It wins, and you can also set it in `local.properties` or Cloud Portal |
 
-Without them, the name comes from the agentic commerce server (`chat.name` in the shop's entry there). A changed property is used at once. Open pages show the new name after a reload.
+If neither is set, the name comes from the agentic commerce server (`chat.name` in the shop's entry there).
 
 ## Where the connection is kept
 
