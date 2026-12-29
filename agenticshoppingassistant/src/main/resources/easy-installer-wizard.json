@@ -14,8 +14,7 @@
             },
             "url": {
                 "type": "string",
-                "description": "The address of this shop on the agentic commerce server, without a path. For example https://assistant.shop.example",
-                "pattern": "^https?://[^/\\s]+$"
+                "description": "The address of this shop on the agentic commerce server, without a path. For example https://assistant.shop.example"
             }
         }
     }
