@@ -9,15 +9,13 @@
         "properties": {
             "site": {
                 "type": "string",
-                "enum": ["${websiteUids}"],
-                "options": {
-                    "enum_titles": ["${websiteNames}"]
-                },
-                "description": "The base site that gets the assistant. More sites can be added later in the API registry."
+                "minLength": 1,
+                "description": "The ID of the base site that gets the assistant, for example electronics-spa. More sites can be added later in the API registry."
             },
             "url": {
                 "type": "string",
-                "description": "The address of this shop on the agentic commerce server, without a path. For example https://assistant.shop.example"
+                "description": "The address of this shop on the agentic commerce server, without a path. For example https://assistant.shop.example",
+                "pattern": "^https?://[^/\\s]+$"
             }
         }
     }
