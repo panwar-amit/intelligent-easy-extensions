@@ -1,0 +1,8 @@
+plugins {
+    id 'io.github.yannickrobin.easy-gradle-plugin'
+}
+
+dependencies {
+    // In SAP Commerce, an easy extension can use the classes of the ones that it requires
+    implementation project(':agenticshoppingassistant')
+}

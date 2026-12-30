@@ -1,0 +1,9 @@
+# The destinations of all sites, also those that were added by hand
+REMOVE ConsumedDestination[batchmode = true]; destinationTarget(id)[unique = true]
+                                            ; agentic-whatsapp
+
+REMOVE DestinationTarget; id[unique = true]
+                        ; agentic-whatsapp
+
+REMOVE Endpoint; id[unique = true] ; version[unique = true]
+               ; agentic-whatsapp  ; v1

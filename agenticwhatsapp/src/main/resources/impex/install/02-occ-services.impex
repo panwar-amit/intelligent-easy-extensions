@@ -1,0 +1,8 @@
+INSERT_UPDATE EasyRestGroup; name[unique = true]
+                           ; Agentic WhatsApp
+
+# Meta has no sign-in here. The first service compares a secret, the second checks the signature of each message.
+# format NONE: the signature is for the text exactly as it arrived.
+INSERT_UPDATE EasyRest; name[unique = true]   ; easyRestGroup(name) ; path[unique = true]        ; method(code)[unique = true]; format(code); contentType(code); authenticationMethod(code); type(code)    ; csrf  ; cacheControl(code); springBean                       ; swaggerSummary                 ; swaggerDescription
+                      ; agenticWhatsAppVerify ; Agentic WhatsApp    ; {baseSiteId}/easy/whatsapp ; GET         ; NONE        ; TEXT             ; NONE                      ; EASY_REST_OCC ; false ; NO_STORE          ; agenticWhatsAppVerifyController  ; Meta checks the address        ; Gives hub.challenge back if hub.verify_token is right
+                      ; agenticWhatsAppReceive ; Agentic WhatsApp   ; {baseSiteId}/easy/whatsapp ; POST        ; NONE        ; JSON             ; NONE                      ; EASY_REST_OCC ; false ; NO_STORE          ; agenticWhatsAppReceiveController ; Meta delivers messages         ; Needs a valid X-Hub-Signature-256

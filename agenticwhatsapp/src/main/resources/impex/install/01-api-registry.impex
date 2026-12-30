@@ -1,0 +1,10 @@
+# Meta's address for sending. Secrets do not belong here, they are properties.
+INSERT_UPDATE Endpoint; id[unique = true] ; version[unique = true]; name                        ; specUrl
+                      ; agentic-whatsapp  ; v1                    ; WhatsApp Business Platform ; https://developers.facebook.com/documentation/business-messaging/whatsapp
+
+INSERT_UPDATE DestinationTarget; id[unique = true]
+                               ; agentic-whatsapp
+
+# One line for each phone number: the ID ends with the ID of the site, the address with the phone number ID. Times are in milliseconds.
+INSERT_UPDATE ConsumedDestination; id[unique = true]                           ; url                                                              ; endpoint(id, version) ; destinationTarget(id); active; maxResponseTimeout
+                                 ; agentic-whatsapp-$easy-config.whatsappSite ; https://graph.facebook.com/v27.0/$easy-config.whatsappPhoneNumberId ; agentic-whatsapp:v1   ; agentic-whatsapp     ; true  ; 20000

@@ -1,0 +1,22 @@
+{
+    "configurationSchema": {
+        "type": "object",
+        "title": "WhatsApp",
+        "required": [
+            "whatsappSite",
+            "whatsappPhoneNumberId"
+        ],
+        "properties": {
+            "whatsappSite": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The ID of the base site whose assistant answers in WhatsApp, for example electronics-spa. The site needs the extension agenticshoppingassistant."
+            },
+            "whatsappPhoneNumberId": {
+                "type": "string",
+                "pattern": "^[0-9]{5,30}$",
+                "description": "The phone number ID that Meta shows under API Setup. It is not the phone number itself."
+            }
+        }
+    }
+}

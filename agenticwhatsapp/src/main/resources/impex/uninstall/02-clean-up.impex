@@ -1,0 +1,11 @@
+REMOVE CronJob; code[unique = true]
+              ; agenticWhatsAppConversationsCronJob
+              ; agenticWhatsAppMessagesCronJob
+
+REMOVE RetentionJob; code[unique = true]
+                   ; agenticWhatsAppConversationsJob
+                   ; agenticWhatsAppMessagesJob
+
+REMOVE FlexibleSearchRetentionRule; code[unique = true]
+                                  ; agenticWhatsAppConversationsRule
+                                  ; agenticWhatsAppMessagesRule

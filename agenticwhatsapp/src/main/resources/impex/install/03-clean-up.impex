@@ -1,0 +1,18 @@
+# Conversations are deleted 7 days after the last message, as long as the server can continue them.
+# The hashes of messages stay 8 days: Meta repeats a message for up to 7 days, and it must not be answered twice.
+INSERT_UPDATE FlexibleSearchRetentionRule; code[unique = true]              ; searchQuery                                                                                                                  ; retentionTimeSeconds; actionReference
+                                         ; agenticWhatsAppConversationsRule ; "SELECT {c:pk}, {c:itemtype} FROM {AgenticWhatsAppConversation AS c} WHERE {c:lastMessageAt} < ?CALC_RETIREMENT_TIME" ; 604800              ; basicRemoveCleanupAction
+                                         ; agenticWhatsAppMessagesRule      ; "SELECT {m:pk}, {m:itemtype} FROM {AgenticWhatsAppMessage AS m} WHERE {m:receivedAt} < ?CALC_RETIREMENT_TIME"         ; 691200              ; basicRemoveCleanupAction
+
+INSERT_UPDATE RetentionJob; code[unique = true]             ; retentionRule(code)              ; batchSize
+                          ; agenticWhatsAppConversationsJob ; agenticWhatsAppConversationsRule ; 1000
+                          ; agenticWhatsAppMessagesJob      ; agenticWhatsAppMessagesRule      ; 1000
+
+INSERT_UPDATE CronJob; code[unique = true]                 ; job(code)[unique = true]        ; sessionLanguage(isoCode)[default = en]
+                     ; agenticWhatsAppConversationsCronJob ; agenticWhatsAppConversationsJob ;
+                     ; agenticWhatsAppMessagesCronJob      ; agenticWhatsAppMessagesJob      ;
+
+# Each hour
+INSERT_UPDATE Trigger; cronJob(code)[unique = true]        ; cronExpression  ; active; maxAcceptableDelay
+                     ; agenticWhatsAppConversationsCronJob ; 0 10 * * * ? ; true  ; -1
+                     ; agenticWhatsAppMessagesCronJob      ; 0 20 * * * ? ; true  ; -1

@@ -1,0 +1,338 @@
+{
+  "itemtypes": [
+    {
+      "code": "AgenticWhatsAppConversation",
+      "name": [
+        {
+          "lang": "en",
+          "value": "WhatsApp conversation"
+        }
+      ],
+      "autocreate": "true",
+      "generate": "true",
+      "superType": "GenericItem",
+      "modelClassName": "AgenticWhatsAppConversationModel",
+      "deployment": {
+        "table": "agenticwaconversations",
+        "typecode": "28741"
+      },
+      "attributes": [
+        {
+          "qualifier": "customer",
+          "type": "java.lang.String",
+          "name": [
+            {
+              "lang": "en",
+              "value": "Customer (as a hash)"
+            }
+          ],
+          "persistence": {
+            "type": "property",
+            "column": "p_customer"
+          },
+          "modifiers": {
+            "unique": "false",
+            "initial": "true",
+            "optional": "false",
+            "write": "false",
+            "partof": "false",
+            "read": "true",
+            "search": "true",
+            "encrypted": "false"
+          }
+        },
+        {
+          "qualifier": "site",
+          "type": "java.lang.String",
+          "name": [
+            {
+              "lang": "en",
+              "value": "Site"
+            }
+          ],
+          "persistence": {
+            "type": "property",
+            "column": "p_site"
+          },
+          "modifiers": {
+            "unique": "false",
+            "initial": "true",
+            "optional": "false",
+            "write": "false",
+            "partof": "false",
+            "read": "true",
+            "search": "true",
+            "encrypted": "false"
+          }
+        },
+        {
+          "qualifier": "sealedText",
+          "type": "java.lang.String",
+          "name": [
+            {
+              "lang": "en",
+              "value": "Conversation, encrypted by the server"
+            }
+          ],
+          "persistence": {
+            "type": "property",
+            "column": "p_sealedtext",
+            "columnType": "HYBRIS.LONG_STRING"
+          },
+          "modifiers": {
+            "unique": "false",
+            "initial": "true",
+            "optional": "true",
+            "write": "true",
+            "partof": "false",
+            "read": "true",
+            "search": "false",
+            "encrypted": "false"
+          }
+        },
+        {
+          "qualifier": "lastMessageAt",
+          "type": "java.util.Date",
+          "name": [
+            {
+              "lang": "en",
+              "value": "Last message"
+            }
+          ],
+          "persistence": {
+            "type": "property",
+            "column": "p_lastmessageat"
+          },
+          "modifiers": {
+            "unique": "false",
+            "initial": "true",
+            "optional": "true",
+            "write": "true",
+            "partof": "false",
+            "read": "true",
+            "search": "true",
+            "encrypted": "false"
+          }
+        },
+        {
+          "qualifier": "busyUntil",
+          "type": "java.lang.Long",
+          "name": [
+            {
+              "lang": "en",
+              "value": "Answered until"
+            }
+          ],
+          "persistence": {
+            "type": "property",
+            "column": "p_busyuntil"
+          },
+          "modifiers": {
+            "unique": "false",
+            "initial": "true",
+            "optional": "true",
+            "write": "true",
+            "partof": "false",
+            "read": "true",
+            "search": "true",
+            "encrypted": "false"
+          }
+        },
+        {
+          "qualifier": "busyToken",
+          "type": "java.lang.String",
+          "name": [
+            {
+              "lang": "en",
+              "value": "Answered by"
+            }
+          ],
+          "persistence": {
+            "type": "property",
+            "column": "p_busytoken"
+          },
+          "modifiers": {
+            "unique": "false",
+            "initial": "true",
+            "optional": "true",
+            "write": "true",
+            "partof": "false",
+            "read": "true",
+            "search": "true",
+            "encrypted": "false"
+          }
+        }
+      ],
+      "indexes": [
+        {
+          "name": "agenticWaCustomerIdx",
+          "unique": "true",
+          "keys": [
+            {
+              "attribute": "customer"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "AgenticWhatsAppMessage",
+      "name": [
+        {
+          "lang": "en",
+          "value": "WhatsApp message"
+        }
+      ],
+      "autocreate": "true",
+      "generate": "true",
+      "superType": "GenericItem",
+      "modelClassName": "AgenticWhatsAppMessageModel",
+      "deployment": {
+        "table": "agenticwamessages",
+        "typecode": "28742"
+      },
+      "attributes": [
+        {
+          "qualifier": "reference",
+          "type": "java.lang.String",
+          "name": [
+            {
+              "lang": "en",
+              "value": "Reference (as a hash)"
+            }
+          ],
+          "persistence": {
+            "type": "property",
+            "column": "p_reference"
+          },
+          "modifiers": {
+            "unique": "false",
+            "initial": "true",
+            "optional": "false",
+            "write": "false",
+            "partof": "false",
+            "read": "true",
+            "search": "true",
+            "encrypted": "false"
+          }
+        },
+        {
+          "qualifier": "customer",
+          "type": "java.lang.String",
+          "name": [
+            {
+              "lang": "en",
+              "value": "Customer (as a hash)"
+            }
+          ],
+          "persistence": {
+            "type": "property",
+            "column": "p_customer"
+          },
+          "modifiers": {
+            "unique": "false",
+            "initial": "true",
+            "optional": "false",
+            "write": "false",
+            "partof": "false",
+            "read": "true",
+            "search": "true",
+            "encrypted": "false"
+          }
+        },
+        {
+          "qualifier": "receivedAt",
+          "type": "java.util.Date",
+          "name": [
+            {
+              "lang": "en",
+              "value": "Received"
+            }
+          ],
+          "persistence": {
+            "type": "property",
+            "column": "p_receivedat"
+          },
+          "modifiers": {
+            "unique": "false",
+            "initial": "true",
+            "optional": "false",
+            "write": "false",
+            "partof": "false",
+            "read": "true",
+            "search": "true",
+            "encrypted": "false"
+          }
+        },
+        {
+          "qualifier": "waiting",
+          "type": "java.lang.Boolean",
+          "name": [
+            {
+              "lang": "en",
+              "value": "Waits for an answer"
+            }
+          ],
+          "persistence": {
+            "type": "property",
+            "column": "p_waiting"
+          },
+          "modifiers": {
+            "unique": "false",
+            "initial": "true",
+            "optional": "true",
+            "write": "true",
+            "partof": "false",
+            "read": "true",
+            "search": "true",
+            "encrypted": "false"
+          }
+        },
+        {
+          "qualifier": "content",
+          "type": "java.lang.String",
+          "name": [
+            {
+              "lang": "en",
+              "value": "Content until it is answered"
+            }
+          ],
+          "persistence": {
+            "type": "property",
+            "column": "p_content",
+            "columnType": "HYBRIS.LONG_STRING"
+          },
+          "modifiers": {
+            "unique": "false",
+            "initial": "true",
+            "optional": "true",
+            "write": "true",
+            "partof": "false",
+            "read": "true",
+            "search": "false",
+            "encrypted": "false"
+          }
+        }
+      ],
+      "indexes": [
+        {
+          "name": "agenticWaReferenceIdx",
+          "unique": "true",
+          "keys": [
+            {
+              "attribute": "reference"
+            }
+          ]
+        },
+        {
+          "name": "agenticWaSenderIdx",
+          "keys": [
+            {
+              "attribute": "customer"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+REMOVE EasyRest; name[unique = true]
+               ; agenticWhatsAppVerify
+               ; agenticWhatsAppReceive
+
+REMOVE EasyRestGroup; name[unique = true]
+                    ; Agentic WhatsApp

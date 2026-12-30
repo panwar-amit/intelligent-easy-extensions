@@ -1,0 +1,29 @@
+{
+    "groupId": "com.github.panwaramit.easy",
+    "id": "agenticwhatsapp",
+    "name": "Agentic WhatsApp",
+    "version": "1.0.0",
+    "easyVersion": "2612",
+    "description": "Lets customers talk with the shop's assistant in WhatsApp. They approve and pay on the shop's own page.",
+    "documentation": "https://github.com/panwar-amit/intelligent-easy-extensions/blob/main/agenticwhatsapp/README.md",
+    "authors": [
+        "Amit Panwar"
+    ],
+    "vendor": "Amit Panwar",
+    "tags": [
+        "agentic-commerce",
+        "assistant",
+        "whatsapp"
+    ],
+    "requires": {
+        "easy": [
+            "com.github.panwaramit.easy:agenticshoppingassistant"
+        ],
+        "commerce": [
+            "easyrest",
+            "easyrestocc",
+            "apiregistryservices",
+            "processing"
+        ]
+    }
+}
