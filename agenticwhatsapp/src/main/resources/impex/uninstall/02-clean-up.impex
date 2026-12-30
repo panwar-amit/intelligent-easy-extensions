@@ -9,3 +9,7 @@ REMOVE RetentionJob; code[unique = true]
 REMOVE FlexibleSearchRetentionRule; code[unique = true]
                                   ; agenticWhatsAppConversationsRule
                                   ; agenticWhatsAppMessagesRule
+
+# They hold phone numbers, and nobody could run them any more
+REMOVE Task[batchmode = true]; runnerBean[unique = true]
+                             ; agenticWhatsAppOrderTask

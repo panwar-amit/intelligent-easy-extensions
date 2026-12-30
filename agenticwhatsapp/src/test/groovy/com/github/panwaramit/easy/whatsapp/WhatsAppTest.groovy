@@ -11,6 +11,8 @@ import com.sun.net.httpserver.HttpServer
 import de.hybris.platform.apiregistryservices.model.ConsumedDestinationModel
 import de.hybris.platform.apiregistryservices.services.DestinationService
 import de.hybris.platform.servicelayer.config.ConfigurationService
+import de.hybris.platform.task.RetryLaterException
+import de.hybris.platform.task.TaskModel
 import groovy.json.JsonOutput
 import groovy.json.JsonSlurper
 import org.junit.After
@@ -34,12 +36,15 @@ class WhatsAppTest {
     private final List<Incoming> received = []
     private final List<String> remembered = []
     private final List<Long> started = []
+    private final List<List> watched = []
+    private final Set<String> told = []
     private List<Closure> answers = []
     private HttpServer http
     private WhatsAppSettings own
     private VerifyController verify
     private ReceiveController receive
     private AnswerWriter writer
+    private OrderTask orders
 
     @Before
     void start() {
@@ -76,6 +81,16 @@ class WhatsAppTest {
             void remember(AgenticWhatsAppConversationModel conversation, String sealed) {
                 remembered << sealed
             }
+
+            @Override
+            void watch(String site, Incoming to, String watch) {
+                watched << [site, to.phone, watch]
+            }
+
+            @Override
+            boolean firstToTell(String site, String order) {
+                return told.add(order)
+            }
         }
         verify = new VerifyController(settings: own)
         receive = new ReceiveController(settings: own, store: store, answering: new Answering() {
@@ -88,6 +103,7 @@ class WhatsAppTest {
                 easyConfigurationService: [getConfiguration: { -> [:] }] as EasyConfigurationService,
                 connection: new AssistantConnection(configurationService: configurations))
         writer = new AnswerWriter(server: server, meta: new MetaClient(settings: own), store: store, settings: own)
+        orders = new OrderTask(server: server, meta: new MetaClient(settings: own), store: store, settings: own)
     }
 
     @After
@@ -180,6 +196,40 @@ class WhatsAppTest {
     }
 
     @Test
+    void afterTheLinkTheOrderIsWatched() {
+        answers << events([['link', [url: 'https://shop.example/approve/1', total: '20.00 USD', watch: 'w-1']], ['text', [text: 'Please check it.']], ['end', [conversation: 'c']]])
+        writer.answer(conversation('before'), [message('Yes')])
+        assert watched == [['shop', '49', 'w-1']]
+    }
+
+    @Test
+    void theCustomerHearsOfThePlacedOrderOnceAndWithoutAsking() {
+        answers << { HttpExchange x -> reply(x, 200, '{"state":"waiting"}') }
+        assert waits(order()) == 15_000L: 'not paid yet'
+        answers << { HttpExchange x -> reply(x, 503, '{}') }
+        assert waits(order(60)) == 300_000L: 'no answer is no "no"'
+        assert sent.isEmpty()
+
+        2.times { // two links to the same order
+            answers << { HttpExchange x -> reply(x, 200, '{"state":"placed","order":"4711","total":"20.00 USD"}') }
+            orders.run(null, order())
+        }
+        assert asked.last() == [messenger: 'whatsapp', watch: 'w-1']
+        assert sent.size() == 1 && sent[0].to == '49'
+        assert sent[0].text.body == 'Thank you! Your order 4711 is placed. Total: 20.00 USD.'
+    }
+
+    @Test
+    void anOrderThatIsClosedOrTooOldIsNotWatchedAnyMore() {
+        answers << { HttpExchange x -> reply(x, 200, '{"state":"closed"}') }
+        orders.run(null, order())
+        answers << { HttpExchange x -> reply(x, 400, '{}') }
+        orders.run(null, order())
+        orders.run(null, order(23 * 60 + 1)) // asks nobody, because Meta would not take the message
+        assert sent.isEmpty() && asked.size() == 2
+    }
+
+    @Test
     void aPersonWithoutPhoneNumberGetsAnAnswer() {
         answers << events([['text', [text: 'Hi.']], ['end', [conversation: 'c']]])
         writer.answer(conversation('x'), [new Incoming(id: 'm', userId: 'DE.1', text: 'Hi')])
@@ -233,6 +283,21 @@ class WhatsAppTest {
     }
 
     // --- helpers
+
+    private static TaskModel order(int minutes = 0) {
+        TaskModel task = new TaskModel()
+        task.context = JsonOutput.toJson([site: 'shop', phone: '49', userId: 'DE.1', watch: 'w-1', since: System.currentTimeMillis() - minutes * 60_000L])
+        return task
+    }
+
+    private Long waits(TaskModel task) {
+        try {
+            orders.run(null, task)
+            return null
+        } catch (RetryLaterException e) {
+            return e.delay
+        }
+    }
 
     private void take(String body) {
         assert receive.execute([body: body, headers: ['x-hub-signature-256': sign(body)]]).responseCode == 200

@@ -3,6 +3,7 @@ import com.github.panwaramit.easy.whatsapp.AnswerWriter
 import com.github.panwaramit.easy.whatsapp.Answering
 import com.github.panwaramit.easy.whatsapp.ConversationStore
 import com.github.panwaramit.easy.whatsapp.MetaClient
+import com.github.panwaramit.easy.whatsapp.OrderTask
 import com.github.panwaramit.easy.whatsapp.WhatsAppSettings
 import com.github.panwaramit.easy.whatsapp.web.ReceiveController
 import com.github.panwaramit.easy.whatsapp.web.VerifyController
@@ -15,8 +16,9 @@ easyCoreBeans {
     agenticWhatsAppConversationStore(ConversationStore)
     agenticWhatsAppAnswerWriter(AnswerWriter)
     agenticWhatsAppAnswering(Answering)
-    // SAP's task engine finds it by this name
+    // SAP's task engine finds both by these names
     agenticWhatsAppAnswerTask(AnswerTask)
+    agenticWhatsAppOrderTask(OrderTask)
     agenticWhatsAppVerifyController(VerifyController)
     agenticWhatsAppReceiveController(ReceiveController)
 }

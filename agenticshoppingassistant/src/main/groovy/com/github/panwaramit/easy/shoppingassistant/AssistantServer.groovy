@@ -81,6 +81,32 @@ class AssistantServer {
         return answer
     }
 
+    /** Asks about the order behind a link to pay: "state" is waiting, closed or placed, then with "order" and "total". Null if there is no answer now. */
+    Map<String, Object> order(String site, Map<String, Object> question) {
+        ConsumedDestinationModel destination = destination(site)
+        if (destination == null) {
+            return null
+        }
+        try {
+            HttpRequest request = request(destination, PATH + '/order', WAIT_ABOUT)
+                    .header('Content-Type', 'application/json')
+                    .POST(HttpRequest.BodyPublishers.ofString(JsonOutput.toJson(question)))
+                    .build()
+            HttpResponse<String> answer = connection.client.send(request, HttpResponse.BodyHandlers.ofString())
+            if (answer.statusCode() == 200) {
+                return (Map<String, Object>) new JsonSlurper().parseText(answer.body())
+            }
+            warnIfRefused(site, answer.statusCode())
+            // The server does not know this order and never will
+            return answer.statusCode() in [400, 404] ? [state: 'closed'] as Map<String, Object> : null
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt()
+        } catch (Exception e) {
+            LOG.warn('The agentic commerce server does not say whether an order of site {} was placed: {}', site, e.class.simpleName)
+        }
+        return null
+    }
+
     /** The name from the installer's form, or null. In a form that the server accepts, which refuses names that are too long or too short. */
     private String ownName() {
         String name = (easyConfigurationService.configuration?.get(NAME) ?: '').toString().replaceAll(/[\s\p{Cntrl}]+/, ' ').trim()

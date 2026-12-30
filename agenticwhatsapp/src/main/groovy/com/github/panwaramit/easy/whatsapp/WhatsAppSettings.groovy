@@ -25,7 +25,8 @@ class WhatsAppSettings {
             tooLong : 'This message is too long for me. Please write it in fewer words.',
             busy    : 'I cannot answer at the moment. Please try again later.',
             failed  : 'Something went wrong. Please send your message again.',
-            pay     : 'Check and pay']
+            pay     : 'Check and pay',
+            ordered : 'Thank you! Your order {order} is placed. Total: {total}.']
 
     @Resource
     ConfigurationService configurationService

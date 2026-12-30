@@ -137,6 +137,30 @@ class ConversationStore {
         }
     }
 
+    /** Saves a task that tells the customer when the order is placed. It holds the phone number until then, at most as long as OrderTask waits. */
+    void watch(String site, Incoming to, String watch) {
+        TaskModel task = modelService.<TaskModel> create(TaskModel)
+        task.runnerBean = OrderTask.RUNNER
+        task.executionDate = new Date(System.currentTimeMillis() + OrderTask.SOON)
+        task.context = JsonOutput.toJson([site: site, phone: to.phone, userId: to.userId, watch: watch, since: System.currentTimeMillis()])
+        taskService.scheduleTask(task)
+    }
+
+    /** True for the first who asks about this order. A customer can have several links to one order, and must hear of it once. */
+    boolean firstToTell(String site, String order) {
+        String reference = settings.hidden("order ${site} ${order}".toString())
+        if (exists(reference)) {
+            return false
+        }
+        AgenticWhatsAppMessageModel told = modelService.<AgenticWhatsAppMessageModel> create(AgenticWhatsAppMessageModel)
+        told.reference = reference
+        told.customer = reference // nobody's, so it does not count as a message of the customer
+        told.receivedAt = new Date()
+        told.waiting = false
+        modelService.save(told)
+        return true
+    }
+
     void remember(AgenticWhatsAppConversationModel conversation, String sealed) {
         conversation.sealedText = sealed
         conversation.lastMessageAt = new Date()

@@ -8,6 +8,7 @@ WhatsApp  ->  Meta  ->  SAP Commerce (this extension)  ->  agentic commerce serv
 
 - It needs [agenticshoppingassistant](../agenticshoppingassistant/README.md), which knows the server and proves who asks.
 - Only messages with Meta's signature are taken. Without all three secrets, WhatsApp is off.
+- After the payment, the customer gets a message that the order is placed, usually within half a minute. Nobody has to ask for it.
 - A phone number is no sign-in. The assistant sees no account and no older orders.
 
 ## Install
@@ -53,6 +54,7 @@ agenticwhatsapp.accessToken=<secret, never commit>
 | What | How long |
 |---|---|
 | The text of a message, the phone number and Meta's IDs | Until the message is answered, usually some seconds |
+| Where to write when the order is placed: the phone number or Meta's ID, after a link to pay was sent | Until the order is placed or closed, at most 23 hours |
 | The conversation. It is encrypted by the agentic commerce server, and SAP Commerce cannot read it | 7 days after the last message |
 | A hash of the customer and of each message, so nothing is answered twice | 8 days |
 
@@ -73,4 +75,5 @@ In a cluster, any node can take a message. The database makes sure that only one
 | Messages arrive, but there is no answer | The phone number ID in the destination is wrong, or the destination is inactive |
 | "Meta refuses the access token" in the log | The token is out of date. Make a new one |
 | "Meta did not take a message" with status 400 | With a test number: you did not add the customer's number at Meta |
+| The customer paid, but gets no message | The agentic commerce server is older than this extension, or the customer paid more than 23 hours after the link. Each order is told once: if Meta does not take the message, it is not sent again. The customer can ask in the chat |
 | The customer reads "I cannot answer at the moment" | The assistant is off, `messengers` is missing on the server, or a limit is reached. The log has the status |

@@ -98,5 +98,8 @@ class AnswerWriter {
             text = answer.link.total as String
         }
         meta.button(site, to, text, button, answer.link.url as String)
+        if (answer.link.watch) { // an older server does not send it
+            store.watch(site, to, answer.link.watch as String)
+        }
     }
 }

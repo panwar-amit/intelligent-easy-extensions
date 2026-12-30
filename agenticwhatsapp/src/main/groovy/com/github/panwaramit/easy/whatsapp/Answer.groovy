@@ -12,7 +12,7 @@ class Answer {
     String text = ''
     /** With name, price and imageUrl. */
     List<Map> products = []
-    /** The address where the customer checks the order and pays, and its total. */
+    /** The address where the customer checks the order and pays, its total, and "watch" to ask later whether the order was placed. */
     Map link
     /** The conversation, sealed by the server. Null if the answer broke off. */
     String conversation
