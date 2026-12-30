@@ -26,20 +26,13 @@ agenticshoppingassistant.key=<secret, never commit>
 
 > **Never commit a key, a password or a key store.** Do not set values in `easy.properties` either: the repository is public, and a value there would replace the one in your `local.properties`.
 
-**2. Add the repository** as the [main README](../README.md) says, and install the extension in Backoffice. The installer asks for:
+**2. Add the repository** as the [main README](../README.md) says, [update it](https://sap.github.io/easy-extension-framework/latest/updating-the-repository/) and [install](https://sap.github.io/easy-extension-framework/latest/installing-an-easy-extension/) `agenticshoppingassistant`. The installer asks for:
 
 | Field | Meaning |
 |---|---|
 | `site` | The base site that gets the assistant, for example `electronics-spa` |
 | `url` | The address of this shop on the agentic commerce server, without a path. It must be exactly the shop's `publicUrl` there, because signed logins are made for this address only |
 | `assistantName` | What the assistant is called, up to 60 characters. Optional |
-
-Or in the scripting console:
-
-```groovy
-easyInstaller.updateRepository('intelligent-easy-extensions')
-easyInstaller.install('intelligent-easy-extensions', 'agenticshoppingassistant', [site: 'electronics-spa', url: 'https://assistant.shop.example', assistantName: 'Easy'])
-```
 
 **3. Try it:**
 
@@ -120,7 +113,7 @@ Both are open to guests on purpose, like the product search. They give no custom
 
 ## Uninstall
 
-Uninstall it in Backoffice, or with `easyInstaller.uninstall('intelligent-easy-extensions', 'agenticshoppingassistant')`. The services and the three kinds of registry entries go away, for all sites, and the assistant disappears from the storefront, also where a chat is open. Your properties and the uploaded key store stay: remove them yourself.
+[Uninstall](https://sap.github.io/easy-extension-framework/latest/uninstalling-an-easy-extension/) `agenticshoppingassistant`. The services and the three kinds of registry entries go away, for all sites, and the assistant disappears from the storefront, also where a chat is open. Your properties and the uploaded key store stay: remove them yourself.
 
 ## Problems
 

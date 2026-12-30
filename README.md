@@ -15,7 +15,7 @@ INSERT_UPDATE EasyGitRepository; code[unique = true]         ; name             
                                ; intelligent-easy-extensions ; Intelligent Easy Extensions ; https://github.com/panwar-amit/intelligent-easy-extensions.git ; main
 ```
 
-Then update the repository and install the extension you want. Its README says how.
+Then [update the repository](https://sap.github.io/easy-extension-framework/latest/updating-the-repository/) and [install](https://sap.github.io/easy-extension-framework/latest/installing-an-easy-extension/) the extension you want. Its README says how.
 
 In a cluster, one node needs the node group `integration`. Without it the framework skips the ImpEx of an extension. For one node: `cluster.node.groups=integration`.
 
