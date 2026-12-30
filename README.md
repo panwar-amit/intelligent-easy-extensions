@@ -4,7 +4,7 @@ Extensions for SAP Commerce that add AI features to a shop **without a build or 
 
 | Extension | Does |
 |---|---|
-| [agenticshoppingassistant](agenticshoppingassistant/README.md) | OCC services for the [shopping assistant](https://github.com/panwar-amit/agentic-shopping-assitant-sap) in the storefront. Connects SAP Commerce with an agentic commerce server |
+| [agenticshoppingassistant](agenticshoppingassistant/README.md) | OCC services for the [shopping assistant](https://github.com/panwar-amit/spartacus-libraries/tree/main/projects/agentic-shopping-assistant) in the storefront. Connects SAP Commerce with an agentic commerce server |
 | [agenticwhatsapp](agenticwhatsapp/README.md) | The same assistant in WhatsApp. The customer approves and pays on the shop's own page |
 
 ## Add this repository to SAP Commerce

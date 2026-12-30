@@ -1,6 +1,6 @@
 # Agentic Shopping Assistant
 
-Gives the [shopping assistant in the storefront](https://github.com/panwar-amit/agentic-shopping-assitant-sap) its OCC services. SAP Commerce passes the questions on to an agentic commerce server and proves with a key or a certificate that it may.
+Gives the [shopping assistant in the storefront](https://github.com/panwar-amit/spartacus-libraries/tree/main/projects/agentic-shopping-assistant) its OCC services. SAP Commerce passes the questions on to an agentic commerce server and proves with a key or a certificate that it may.
 
 ```
 storefront  ->  SAP Commerce (OCC, this extension)  ->  agentic commerce server  ->  language model
